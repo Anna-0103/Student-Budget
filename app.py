@@ -95,6 +95,48 @@ def page_header(title, subtitle):
                 f'<p>{escape(subtitle)}</p></header>', unsafe_allow_html=True)
 
 
+def summary_cards(summary, is_single_month):
+    """Responsive cards keep full labels and values visible at narrow widths."""
+    cards = [
+        ('Income', summary['income_cents'], '#6688B5'),
+        ('Expenses', summary['expense_cents'], '#8B78A8'),
+        ('Remaining balance', summary['remaining_cents'], '#147D73'),
+        ('Savings goal' if is_single_month else 'Combined savings goal', summary['goal_cents'], '#C79545')]
+    markup = ''.join(
+        f'<article class="budget-summary-card" style="--card-accent:{color}">'
+        f'<p class="budget-summary-label">{escape(label)}</p>'
+        f'<p class="budget-summary-amount">{escape(money(value))}</p></article>'
+        for label, value, color in cards)
+    st.markdown('''<style>
+      .budget-summary-region {container-type:inline-size; container-name:budget-summary;}
+      .budget-summary-grid {
+        display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));
+        gap:16px; margin:4px 0 12px;
+      }
+      @container budget-summary (max-width:900px) {
+        .budget-summary-grid {grid-template-columns:repeat(2,minmax(0,1fr));}
+      }
+      @container budget-summary (max-width:460px) {
+        .budget-summary-grid {grid-template-columns:minmax(0,1fr);}
+      }
+      .budget-summary-card {
+        min-width:0; background:#FFFFFF; border:1px solid #E1E7EC;
+        border-top:4px solid var(--card-accent); border-radius:14px;
+        padding:18px; container-type:inline-size;
+      }
+      .budget-summary-label {
+        color:#172B4D; font-size:.95rem; line-height:1.4;
+        white-space:normal; overflow-wrap:anywhere; margin:0 0 12px;
+      }
+      .budget-summary-amount {
+        color:#172B4D; font-size:clamp(1.15rem,9cqi,2rem);
+        font-variant-numeric:tabular-nums; font-weight:600; line-height:1.25;
+        white-space:normal; overflow-wrap:anywhere; margin:0;
+      }
+    </style><div class="budget-summary-region"><section class="budget-summary-grid" aria-label="Budget summary">'''
+                + markup + '</section></div>', unsafe_allow_html=True)
+
+
 def render_sidebar(editing, destinations):
     with st.sidebar:
         st.markdown('''<div class="sidebar-brand">
@@ -152,12 +194,7 @@ def ask(question, history):
 
 def overview_page():
     page_header('Your month, at a glance' if month == period_end else 'Your finances, at a glance', period_label + ' · A clearer view of where your money goes.')
-    with st.container(key='summary_cards'):
-        cards = st.columns(4)
-        for column, label, value in zip(cards, ['Income', 'Expenses', 'Remaining balance', 'Savings goal' if month == period_end else 'Combined savings goal'],
-                                        [summary['income_cents'], summary['expense_cents'],
-                                         summary['remaining_cents'], summary['goal_cents']]):
-            column.metric(label, money(value))
+    summary_cards(summary, month == period_end)
     st.caption('Remaining balance = recorded income − recorded expenses. It is not your bank balance or confirmed savings.')
     render_dashboard(state.rows, month, summary, end=period_end)
     if summary['transaction_count']:
