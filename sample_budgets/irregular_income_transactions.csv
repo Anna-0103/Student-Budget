@@ -1,0 +1,49 @@
+date,type,category,amount,essential
+2026-10-01,income,Parental support,400.00,false
+2026-10-01,expense,Housing,500.00,true
+2026-10-02,expense,Subscriptions,12.99,false
+2026-10-03,expense,Groceries,52.30,true
+2026-10-04,expense,Transport,50.00,true
+2026-10-05,income,Wages,500.00,false
+2026-10-06,expense,Eating out,25.00,false
+2026-10-09,expense,Groceries,48.70,true
+2026-10-10,expense,Leisure,45.00,false
+2026-10-12,expense,Eating out,35.00,false
+2026-10-15,expense,Subscriptions,17.01,false
+2026-10-17,expense,Groceries,61.20,true
+2026-10-19,expense,Eating out,40.00,false
+2026-10-23,expense,Groceries,57.80,true
+2026-10-25,expense,Eating out,50.00,false
+2026-10-27,expense,Leisure,5.00,false
+2026-11-01,income,Parental support,400.00,false
+2026-11-01,expense,Housing,500.00,true
+2026-11-02,expense,Subscriptions,12.99,false
+2026-11-03,expense,Groceries,52.30,true
+2026-11-04,expense,Transport,50.00,true
+2026-11-05,income,Wages,1050.00,false
+2026-11-06,expense,Eating out,25.00,false
+2026-11-09,expense,Groceries,48.70,true
+2026-11-10,expense,Leisure,45.00,false
+2026-11-12,expense,Eating out,35.00,false
+2026-11-15,expense,Subscriptions,17.01,false
+2026-11-17,expense,Groceries,76.20,true
+2026-11-19,expense,Eating out,40.00,false
+2026-11-23,expense,Groceries,57.80,true
+2026-11-25,expense,Eating out,50.00,false
+2026-11-27,expense,Leisure,65.00,false
+2026-12-01,income,Parental support,400.00,false
+2026-12-01,expense,Housing,500.00,true
+2026-12-02,expense,Subscriptions,12.99,false
+2026-12-03,expense,Groceries,52.30,true
+2026-12-04,expense,Transport,50.00,true
+2026-12-05,income,Wages,350.00,false
+2026-12-06,expense,Eating out,25.00,false
+2026-12-09,expense,Groceries,48.70,true
+2026-12-10,expense,Leisure,45.00,false
+2026-12-12,expense,Eating out,35.00,false
+2026-12-15,expense,Subscriptions,17.01,false
+2026-12-17,expense,Groceries,51.20,true
+2026-12-19,expense,Eating out,40.00,false
+2026-12-23,expense,Groceries,57.80,true
+2026-12-25,expense,Eating out,50.00,false
+2026-12-27,expense,Leisure,40.00,false
